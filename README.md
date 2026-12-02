@@ -1,4 +1,7 @@
 # EX-NO-12-ELGAMAL-ALGORITHM
+## Name: Rithik M
+## Register Number: 212225040342
+## Date: 02-12-2026
 
 ## AIM:
 To Implement ELGAMAL ALGORITHM
@@ -24,9 +27,75 @@ To Implement ELGAMAL ALGORITHM
 6. Security: The security of the ElGamal algorithm relies on the difficulty of solving the discrete logarithm problem in a large prime field, making it secure for encryption.
 
 ## Program:
+```
+#include <stdio.h>
+
+int power(int a, int b, int p)
+{
+    int res = 1;
+    a = a % p;
+
+    while (b > 0)
+    {
+        res = (res * a) % p;
+        b--;
+    }
+
+    return res;
+}
+
+int main()
+{
+    int p, g, x, k, m;
+    int y, c1, c2, s, decrypted;
+
+    printf("Enter prime number p: ");
+    scanf("%d", &p);
+
+    printf("Enter primitive root g: ");
+    scanf("%d", &g);
+
+    printf("Enter private key x: ");
+    scanf("%d", &x);
+
+    printf("Enter message m: ");
+    scanf("%d", &m);
+
+    printf("Enter random key k: ");
+    scanf("%d", &k);
+
+    // Key Generation
+    y = power(g, x, p);
+
+    // Encryption
+    c1 = power(g, k, p);
+    s = power(y, k, p);
+    c2 = (m * s) % p;
+
+    // Decryption
+    s = power(c1, x, p);
+
+    int inverse = 1;
+    while ((s * inverse) % p != 1)
+        inverse++;
+
+    decrypted = (c2 * inverse) % p;
+
+    printf("\nPublic Key: (%d, %d, %d)", p, g, y);
+    printf("\nPrivate Key: %d", x);
+
+    printf("\nEncrypted Message: (%d, %d)", c1, c2);
+    printf("\nDecrypted Message: %d\n", decrypted);
+
+    return 0;
+}
+```
 
 
 ## Output:
+<img width="1067" height="437" alt="Screenshot 2026-12-02 141934" src="https://github.com/user-attachments/assets/67ef2489-fdcc-4aed-9d20-22bccabdb53b" />
+
+
 
 
 ## Result:
